@@ -54,57 +54,86 @@ This template suggests one way to tell the story. You may rename, combine, or re
 
 ```{r}
 library(tidyverse)
-library(corrplot)
-health_insurance <- read.csv("Health_insurance.csv")
-summary(health_insurance)
-glimpse(health_insurance)
-
 library(randomForest)
+
+health_insurance <- read.csv("Health_insurance.csv")
 
 health_insurance$sex <- factor(health_insurance$sex)
 health_insurance$smoker <- factor(health_insurance$smoker)
 health_insurance$region <- factor(health_insurance$region)
 
-set.seed(777)
-train_rows <- sample(
-  seq_len(nrow(health_insurance)),
-  size = floor(0.8 * nrow(health_insurance))
-)
+model_formula <- charges ~ age + sex + bmi + children + smoker + region
 
-train_data <- health_insurance[train_rows, ]
-test_data  <- health_insurance[-train_rows, ]
+K <- 5
+R <- 10
+n <- nrow(health_insurance)
 
-insurance_lm <- lm(
-  charges ~ age + sex + bmi + children + smoker + region,
-  data = train_data
-)
+cv_results <- list()
+importance_results <- list()
 
-insurance_rf <- randomForest(
-  charges ~ age + sex + bmi + children + smoker + region,
-  data = train_data,
-  ntree = 500,
-  importance = TRUE
-)
+for (r in 1:R) {
 
-lm_pred <- predict(insurance_lm, newdata = test_data)
-rf_pred <- predict(insurance_rf, newdata = test_data)
+  set.seed(100 + r)
+  fold_id <- sample(rep(1:K, length.out = n))
 
-actual <- test_data$charges
+  for (k in 1:K) {
 
-metrics <- function(actual, predicted) {
-  c(
-    RMSE = sqrt(mean((actual - predicted)^2)),
-    MAE = mean(abs(actual - predicted)),
-    Test_R2 = 1 - sum((actual - predicted)^2) /
-      sum((actual - mean(actual))^2)
-  )
+    train_data <- health_insurance[fold_id != k, ]
+    valid_data <- health_insurance[fold_id == k, ]
+
+    lm_fit <- lm(model_formula, data = train_data)
+
+    set.seed(1000 + r * 10 + k)
+    rf_fit <- randomForest(
+      model_formula,
+      data = train_data,
+      ntree = 500,
+      importance = TRUE
+    )
+
+    lm_pred <- predict(lm_fit, newdata = valid_data)
+    rf_pred <- predict(rf_fit, newdata = valid_data)
+
+    cv_results[[length(cv_results) + 1]] <- data.frame(
+      Repeat = r,
+      Fold = k,
+      LM_RMSE = sqrt(mean((valid_data$charges - lm_pred)^2)),
+      RF_RMSE = sqrt(mean((valid_data$charges - rf_pred)^2))
+    )
+
+    importance_results[[length(importance_results) + 1]] <-
+      importance(rf_fit, type = 1)[, 1]
+  }
 }
 
-round(rbind(
-  Linear_Regression = metrics(actual, lm_pred),
-  Random_Forest = metrics(actual, rf_pred)
-), 2)
+cv_results <- do.call(rbind, cv_results)
+cv_results
+
+#Check 1
+rmse_summary <- data.frame(
+  Model = c("Linear regression", "Random forest"),
+  Mean_RMSE = c(mean(cv_results$LM_RMSE), mean(cv_results$RF_RMSE)),
+  SD_RMSE = c(sd(cv_results$LM_RMSE), sd(cv_results$RF_RMSE))
+)
+rmse_summary
+
+# Check 2: consistency of variable-importance rankings
+importance_matrix <- do.call(rbind, importance_results)
+
+importance_ranks <- t(apply(
+  importance_matrix,
+  1,
+  function(x) rank(-x, ties.method = "average")
+))
+
+average_ranks <- sort(colMeans(importance_ranks))
+average_ranks
+
+rank_correlations <- cor(t(importance_ranks), method = "spearman")
+mean_rank_correlation <- mean(rank_correlations[upper.tri(rank_correlations)])
+mean_rank_correlation
 ```
+
 
 Details are in the [AI-use record](ai-use.qmd).
 
