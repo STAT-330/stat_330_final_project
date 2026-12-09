@@ -35,17 +35,17 @@ F-statistic: 500.8 on 8 and 1329 DF,  p-value: < 2.2e-16
 
 1. **Check and result:**
 - Check: Compare the random forest and baseline regression using cross-validated RMSE on the same folds.
-- Result: 
+- Result: Using the same folds in repeated 5-fold cross-validation, the random forest had a lower mean RMSE than linear regression. Its mean RMSE was about $1,370 lower, suggesting that the random forest made more accurate predictions under this cross-validation procedure.
 2. **Check and result:**
 - Check: Check whether the model’s performance and variable-importance rankings are reasonably stable across different resamples or random seeds.
-- Result: 
+- Result: The random forest’s variable-importance rankings were consistent across resamples, with a mean pairwise Spearman correlation of 0.986. On average, smoker ranked as the most important predictor.
 
 ## Remaining limitation
 
-- 
+- One limitation is that a random forest is less interpretable than linear regression. Even though the importance rankings suggest that smoker status was the most useful predictor, they don’t show how much charges change with smoking status.
 
 ## Other AI use, if any
 
 - Used to figure out how to code up a random forest
 - Used to figure out what checks to do on the random forest model
-- 
+- Used to understand how to code cross-validated RMSE and the variable-importance rankings
