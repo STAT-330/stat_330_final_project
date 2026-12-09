@@ -53,7 +53,57 @@ This template suggests one way to tell the story. You may rename, combine, or re
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
 
 ```{r}
-# Implement the verified extension or show its most useful result.
+library(tidyverse)
+library(corrplot)
+health_insurance <- read.csv("Health_insurance.csv")
+summary(health_insurance)
+glimpse(health_insurance)
+
+library(randomForest)
+
+health_insurance$sex <- factor(health_insurance$sex)
+health_insurance$smoker <- factor(health_insurance$smoker)
+health_insurance$region <- factor(health_insurance$region)
+
+set.seed(777)
+train_rows <- sample(
+  seq_len(nrow(health_insurance)),
+  size = floor(0.8 * nrow(health_insurance))
+)
+
+train_data <- health_insurance[train_rows, ]
+test_data  <- health_insurance[-train_rows, ]
+
+insurance_lm <- lm(
+  charges ~ age + sex + bmi + children + smoker + region,
+  data = train_data
+)
+
+insurance_rf <- randomForest(
+  charges ~ age + sex + bmi + children + smoker + region,
+  data = train_data,
+  ntree = 500,
+  importance = TRUE
+)
+
+lm_pred <- predict(insurance_lm, newdata = test_data)
+rf_pred <- predict(insurance_rf, newdata = test_data)
+
+actual <- test_data$charges
+
+metrics <- function(actual, predicted) {
+  c(
+    RMSE = sqrt(mean((actual - predicted)^2)),
+    MAE = mean(abs(actual - predicted)),
+    Test_R2 = 1 - sum((actual - predicted)^2) /
+      sum((actual - mean(actual))^2)
+  )
+}
+
+round(rbind(
+  Linear_Regression = metrics(actual, lm_pred),
+  Random_Forest = metrics(actual, rf_pred)
+), 2)
 ```
 
 Details are in the [AI-use record](ai-use.qmd).
