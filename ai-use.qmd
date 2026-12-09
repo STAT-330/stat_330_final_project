@@ -4,8 +4,6 @@ description: "A concise record of AI-supported work on this project."
 author: "Sam Doney, Joseph Jeffery, Jason Wright"
 ---
 
-## Starting point
-
 **AI system and date:** ChatGPT (GPT-6 Luna High)
 
 - Research Question: What are the most relevant factors for predicting a customer's annual health insurance charges?
@@ -30,21 +28,24 @@ F-statistic: 500.8 on 8 and 1329 DF,  p-value: < 2.2e-16
 - **Rejected or corrected:** It wanted to square the `age` and `bmi` predictors which may not be necessary, or atleast more research would have to be done before assuming that it is.
 
 **Connection to the final case study:** Identify where the extension's method and result appear on the final page and how they strengthen the course-based analysis.
-- 
+- The random forest method appears in the "A New Direction with AI" section of the final page.
+- The random forest method proved to be helpful in that it has a lower RMSE and higher R^2 than the baseline model.
 
 ## Independent verification
 
-1. **Check and result:** Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.
+1. **Check and result:**
 - Check: Compare the random forest and baseline regression using cross-validated RMSE on the same folds.
 - Result: 
-2. **Check and result:** Replace with a different check and what you learned.
+2. **Check and result:**
 - Check: Check whether the model’s performance and variable-importance rankings are reasonably stable across different resamples or random seeds.
 - Result: 
 
 ## Remaining limitation
 
-**State one important uncertainty, failure mode, or limitation that remains.**
+- 
 
 ## Other AI use, if any
 
-- None
+- Used to figure out how to code up a random forest
+- Used to figure out what checks to do on the random forest model
+- 
