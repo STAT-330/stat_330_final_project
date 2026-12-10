@@ -49,3 +49,4 @@ F-statistic: 500.8 on 8 and 1329 DF,  p-value: < 2.2e-16
 - Used to figure out how to code up a random forest
 - Used to figure out what checks to do on the random forest model
 - Used to understand how to code cross-validated RMSE and the variable-importance rankings
+- Used to review and refine introduction section
