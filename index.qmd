@@ -14,19 +14,31 @@ This template suggests one way to tell the story. You may rename, combine, or re
 
 ## The question
 
-**In one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering.**
+Over 90% of the U.S. population is actively enrolled in health insurance. From a customer standpoint, historical data on customer characteristics and corresponding insurance charges can help determine a fair range of charges. Insurance companies, on the other hand, can use historical data as a reference for assessing customer risk and identifying trends.
+
+Based on our historical data, we want to determine which of six characteristics: age, sex, BMI, number of children, smoking status, and region, are significant predictors of yearly insurance charges. Our dataset has seven columns and 1,338 rows, with each row corresponding to one insured individual. There are certainly other characteristics that matter, such as underlying health issues and recent injuries, which limit our analysis. Nevertheless, the six predictors we have should shed light on some important factors related to insurance charges.
 
 ## What the baseline shows
 
-**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
+To begin, we establish a baseline multiple linear regression model with main effects only for all $6$ predictors. The mathematical model is:
+
+$$
+\text{charges}_i = \beta_0 + \beta_1 \text{age}_i + \beta_2 \text{sex}_i + \beta_3 \text{BMI}_i + \beta_4 \text{children}_i + \beta_5 I(\text{smoker}_i) + \beta_6 I(\text{northwest}_i) \\
++ \beta_7 I(\text{southeast}_i) + \beta_8 I(\text{southwest}_i) + \epsilon_i
+$$
+
+This model is simple and straightforward, allowing us to assess whether each predictor is statistically significant before exploring more complex models. Northeast and non-smoker serve as the baseline characteristics. 
 
 ```{r}
-# Load packages and data, document preparation, and fit the baseline.
+health_insurance <- read.csv("Data/health_insurance.csv")
+base_mod <- lm(charges ~ age + sex + bmi + children + smoker + region, data = health_insurance)
+
+summary(base_mod)
 ```
 
-```{r}
-# Show a primary figure or table only if it helps answer the question.
-```
+The additive model suggests that `age`, `bmi`, `children`, `smokeryes`, `regionsoutheast`, and `regionsouthwest` are all significant predictors of `charges`. We see that `smokeryes` has the highest coefficient estimate, which is logical as smoking is known to increase risk of disease. We interpret the coefficient in the following manner:
+
+Holding `age`, `sex`, `bmi`, `children`, and `region` (all variants) constant, we estimate that smoking is associated with an increase in health insurance charges of $$23848.50$, on average. 
 
 ## Going beyond the baseline
 
