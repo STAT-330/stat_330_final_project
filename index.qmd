@@ -18,22 +18,45 @@ health_insurance <- read.csv("Health_insurance.csv")
 ::: {.callout-tip}
 This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
 :::
-
 ## The question
 
-**In one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering.**
+Over 90% of the U.S. population is actively enrolled in health insurance. From a customer standpoint, historical data on customer characteristics and corresponding insurance charges can help determine a fair range of charges. Insurance companies, on the other hand, can use historical data as a reference for assessing customer risk and identifying trends.
+
+Based on our historical data, we want to determine which of six characteristics: age, sex, BMI, number of children, smoking status, and region, are significant predictors of yearly insurance charges. Our dataset has seven columns and 1,338 rows, with each row corresponding to one insured individual. There are certainly other characteristics that matter, such as underlying health issues and recent injuries, which limit our analysis. Nevertheless, the six predictors we have should shed light on some important factors related to insurance charges.
 
 ## What the baseline shows
 
-**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
+To begin, we establish a baseline multiple linear regression model with main effects only for all $6$ predictors. The mathematical model is:
+
+$$
+\text{charges}_i = \beta_0 + \beta_1 \text{age}_i + \beta_2 \text{sex}_i + \beta_3 \text{BMI}_i + \beta_4 \text{children}_i + \beta_5 I(\text{smoker}_i) + \beta_6 I(\text{northwest}_i) \\
++ \beta_7 I(\text{southeast}_i) + \beta_8 I(\text{southwest}_i) + \epsilon_i
+$$
+
+This model is simple and straightforward, allowing us to assess whether each predictor is statistically significant before exploring more complex models. Northeast and non-smoker serve as the baseline characteristics. 
 
 ```{r}
-# Load packages and data, document preparation, and fit the baseline.
+health_insurance <- read.csv("Health_insurance.csv")
+base_mod <- lm(charges ~ age + sex + bmi + children + smoker + region, data = health_insurance)
+
+summary(base_mod)
 ```
 
+The additive model suggests that `age`, `bmi`, `children`, `smokeryes`, `regionsoutheast`, and `regionsouthwest` are all significant predictors of `charges`. We see that `smokeryes` has the highest coefficient estimate, which is logical as smoking is known to increase risk of disease. We interpret the coefficient in the following manner:
+
+Holding `age`, `sex`, `bmi`, `children`, and `region` (all variants) constant, we estimate that smoking is associated with an increase in total health insurance charges of $$23848.50$, on average. It's easy to visualize the significance of smoking status with the plot below:
+
 ```{r}
-# Show a primary figure or table only if it helps answer the question.
+library(ggplot2)
+library(tidyverse)
+
+health_insurance %>%
+    ggplot(mapping = aes(x = charges, fill = smoker)) +
+    geom_histogram(position = "identity", alpha = 0.6) +
+    labs(x = "Charges (Dollars)", y = "Count", fill = "Smoker")
 ```
+
+This additive model provides a strong baseline and identifies several influential predictors, though it is likely surpassed in predictive accuracy by more complex models. Because it excludes interaction terms, we will test more flexible models in later steps.
 
 ## Going beyond the baseline
 
@@ -90,57 +113,86 @@ summary(spline_model)
 
 ```{r}
 library(tidyverse)
-library(corrplot)
-health_insurance <- read.csv("Health_insurance.csv")
-summary(health_insurance)
-glimpse(health_insurance)
-
 library(randomForest)
+
+health_insurance <- read.csv("Health_insurance.csv")
 
 health_insurance$sex <- factor(health_insurance$sex)
 health_insurance$smoker <- factor(health_insurance$smoker)
 health_insurance$region <- factor(health_insurance$region)
 
-set.seed(777)
-train_rows <- sample(
-  seq_len(nrow(health_insurance)),
-  size = floor(0.8 * nrow(health_insurance))
-)
+model_formula <- charges ~ age + sex + bmi + children + smoker + region
 
-train_data <- health_insurance[train_rows, ]
-test_data  <- health_insurance[-train_rows, ]
+K <- 5
+R <- 10
+n <- nrow(health_insurance)
 
-insurance_lm <- lm(
-  charges ~ age + sex + bmi + children + smoker + region,
-  data = train_data
-)
+cv_results <- list()
+importance_results <- list()
 
-insurance_rf <- randomForest(
-  charges ~ age + sex + bmi + children + smoker + region,
-  data = train_data,
-  ntree = 500,
-  importance = TRUE
-)
+for (r in 1:R) {
 
-lm_pred <- predict(insurance_lm, newdata = test_data)
-rf_pred <- predict(insurance_rf, newdata = test_data)
+  set.seed(100 + r)
+  fold_id <- sample(rep(1:K, length.out = n))
 
-actual <- test_data$charges
+  for (k in 1:K) {
 
-metrics <- function(actual, predicted) {
-  c(
-    RMSE = sqrt(mean((actual - predicted)^2)),
-    MAE = mean(abs(actual - predicted)),
-    Test_R2 = 1 - sum((actual - predicted)^2) /
-      sum((actual - mean(actual))^2)
-  )
+    train_data <- health_insurance[fold_id != k, ]
+    valid_data <- health_insurance[fold_id == k, ]
+
+    lm_fit <- lm(model_formula, data = train_data)
+
+    set.seed(1000 + r * 10 + k)
+    rf_fit <- randomForest(
+      model_formula,
+      data = train_data,
+      ntree = 500,
+      importance = TRUE
+    )
+
+    lm_pred <- predict(lm_fit, newdata = valid_data)
+    rf_pred <- predict(rf_fit, newdata = valid_data)
+
+    cv_results[[length(cv_results) + 1]] <- data.frame(
+      Repeat = r,
+      Fold = k,
+      LM_RMSE = sqrt(mean((valid_data$charges - lm_pred)^2)),
+      RF_RMSE = sqrt(mean((valid_data$charges - rf_pred)^2))
+    )
+
+    importance_results[[length(importance_results) + 1]] <-
+      importance(rf_fit, type = 1)[, 1]
+  }
 }
 
-round(rbind(
-  Linear_Regression = metrics(actual, lm_pred),
-  Random_Forest = metrics(actual, rf_pred)
-), 2)
+cv_results <- do.call(rbind, cv_results)
+cv_results
+
+#Check 1
+rmse_summary <- data.frame(
+  Model = c("Linear regression", "Random forest"),
+  Mean_RMSE = c(mean(cv_results$LM_RMSE), mean(cv_results$RF_RMSE)),
+  SD_RMSE = c(sd(cv_results$LM_RMSE), sd(cv_results$RF_RMSE))
+)
+rmse_summary
+
+# Check 2: consistency of variable-importance rankings
+importance_matrix <- do.call(rbind, importance_results)
+
+importance_ranks <- t(apply(
+  importance_matrix,
+  1,
+  function(x) rank(-x, ties.method = "average")
+))
+
+average_ranks <- sort(colMeans(importance_ranks))
+average_ranks
+
+rank_correlations <- cor(t(importance_ranks), method = "spearman")
+mean_rank_correlation <- mean(rank_correlations[upper.tri(rank_correlations)])
+mean_rank_correlation
 ```
+
 
 Details are in the [AI-use record](ai-use.qmd).
 
@@ -151,6 +203,6 @@ Details are in the [AI-use record](ai-use.qmd).
 ## Data and code
 
 - **Data:** [Insurance Data](https://www.kaggle.com/code/ruslankl/health-care-cost-prediction-w-linear-regression)
-- **Repository:** Replace with your repository URL.
+- **Repository:** [STAT 330 Project](https://stat-330.github.io/stat_330_final_project/)
 - [AI-use record](ai-use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+- **Other sources:** [tidyverse](https://tidyverse.org/packages/), [randomForest](https://www.rdocumentation.org/packages/randomForest/versions/4.7-1.2/topics/randomForest), [ggplot2](https://ggplot2.tidyverse.org)
