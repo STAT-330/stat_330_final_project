@@ -128,10 +128,37 @@ summary(interaction_model)
 
 The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models. The question then here is "Are there flaws in the linear model that can be fixed with a model that is non-linear?"
 
-
-
 ```{r}
 summary(spline_model)
+
+residual_data <- bind_rows(
+  tibble(
+    model = "Baseline",
+    fitted = fitted(base_mod),
+    residual = resid(base_mod)
+  ),
+  tibble(
+    model = "Interaction",
+    fitted = fitted(interaction_model),
+    residual = resid(interaction_model)
+  ),
+  tibble(
+    model = "Spline",
+    fitted = fitted(spline_model),
+    residual = resid(spline_model)
+  )
+)
+
+ggplot(residual_data, aes(x = fitted, y = residual)) +
+  geom_point(alpha = 0.25) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  facet_wrap(~ model, nrow = 1) +
+  labs(
+    title = "Residuals vs. fitted charges",
+    x = "Fitted charges",
+    y = "Residuals"
+  ) +
+  theme_minimal()
 ```
 
 ## A new direction with AI
