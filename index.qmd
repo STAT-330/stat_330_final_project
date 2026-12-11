@@ -13,7 +13,7 @@ library(randomForest)
 health_insurance <- read.csv("Health_insurance.csv")
 ```
 
-**Narrative word count:** Replace with a number from 750 to 1,000. Need Words
+**Narrative word count:** Replace with a number from 750 to 1,000.
 
 ::: {.callout-tip}
 This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
@@ -59,8 +59,6 @@ health_insurance %>%
 This additive model provides a strong baseline and identifies several influential predictors, though it is likely surpassed in predictive accuracy by more complex models. Because it excludes interaction terms, we will test more flexible models in later steps.
 
 ## Going beyond the baseline
-
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
 ### Interaction Model: 
 
@@ -110,9 +108,7 @@ spline_model <- lm(
 )
 ```
 
-### Replace with a question or finding
-
-**Present one method and its most useful evidence.**
+### Another question/finding
 
 We chose to continue with just the variables of age, bmi, and whether the customer was a smoker, as those were the strongest indicators. We also chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi. The question here, then, was "What are the effects of age and smoker on bmi, and how does that affect charges?"
 
@@ -122,9 +118,7 @@ This model demonstrates a strong interaction between bmi and whether someone is 
 summary(interaction_model)
 ```
 
-### Replace with another question or finding
-
-**Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
+### Another question/finding
 
 The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models. The question then here is "Are there flaws in the linear model that can be fixed with a model that is non-linear?"
 
@@ -165,8 +159,6 @@ residual_data %>%
 ```
 
 ## A new direction with AI
-
-**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
 
 ```{r}
 library(tidyverse)
@@ -249,9 +241,12 @@ rank_correlations <- cor(t(importance_ranks), method = "spearman")
 mean_rank_correlation <- mean(rank_correlations[upper.tri(rank_correlations)])
 mean_rank_correlation
 ```
+- The course-based multiple linear regression model provided an interpretable baseline for predicting insurance charges from age, sex, BMI, number of children, smoking status, and region. It assumes additive effects and linear relationships for numeric predictors. That leaves an open question: would a more flexible model that can capture nonlinear patterns and interactions predict charges more accurately?
+- With AI support, we implemented a random forest regression model and compared it with the course-based model using repeated 5-fold cross-validation. The random forest had a mean RMSE of $4,711.86 (SD $381.05), compared with $6,082.03 (SD $366.19) for linear regression. Its mean RMSE was about $1,370, or 22.5%, lower, indicating more accurate predictions across these cross-validation folds.
+- The random forest’s variable-importance rankings were also consistent across resamples: the mean pairwise Spearman correlation was 0.986.
+- One limitation is that the random forest is less interpretable than linear regression: its importance rankings do not show the direction or size of a predictor’s relationship with charges. The linear model therefore remains useful as an interpretable comparison, even though the random forest performed better in cross-validation.
 
-
-Details are in the [AI-use record](ai-use.qmd).
+- Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means
 
