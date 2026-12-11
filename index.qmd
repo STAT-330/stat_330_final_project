@@ -6,6 +6,13 @@ date: "Nov 3, 2026"
 description: "An analysis of customer characteristics associated with insurance charges using linear models and random forests."
 ---
 
+```{r}
+library(tidyverse)
+library(corrplot)
+library(randomForest)
+health_insurance <- read.csv("Health_insurance.csv")
+```
+
 **Narrative word count:** Replace with a number from 750 to 1,000. Need Words
 
 ::: {.callout-tip}
@@ -31,6 +38,35 @@ This template suggests one way to tell the story. You may rename, combine, or re
 ## Going beyond the baseline
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
+
+### Interaction Model: 
+
+We chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi.
+
+```{r}
+# interactionmodelcode
+health_insurance$smoker <- factor(health_insurance$smoker)
+interaction_model <- lm(
+  charges ~ age * bmi + smoker * bmi,
+  data = health_insurance
+)
+summary(interaction_model)
+```
+
+### Spline Model: 
+
+This model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models.
+
+```{r}
+# Spline model code
+spline_model <- lm(
+  charges ~ splines::ns(age, df = 4) +
+    splines::ns(bmi, df = 3) +
+    smoker,
+  data = health_insurance
+)
+summary(spline_model)
+```
 
 ### Replace with a question or finding
 
