@@ -13,7 +13,7 @@ library(randomForest)
 health_insurance <- read.csv("Health_insurance.csv")
 ```
 
-**Narrative word count:** Replace with a number from 750 to 1,000.
+**Narrative word count:** 894
 
 ## The question
 

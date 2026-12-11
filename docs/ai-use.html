@@ -2707,20 +2707,20 @@ font-size: 0.88rem;
 </ol>
 <ul>
 <li>Check: Compare the random forest and baseline regression using cross-validated RMSE on the same folds.</li>
-<li>Result:</li>
+<li>Result: Using the same folds in repeated 5-fold cross-validation, the random forest had a lower mean RMSE than linear regression. Its mean RMSE was about $1,370 lower, suggesting that the random forest made more accurate predictions under this cross-validation procedure.</li>
 </ul>
 <ol start="2" type="1">
 <li><strong>Check and result:</strong></li>
 </ol>
 <ul>
 <li>Check: Check whether the model’s performance and variable-importance rankings are reasonably stable across different resamples or random seeds.</li>
-<li>Result:</li>
+<li>Result: The random forest’s variable-importance rankings were consistent across resamples, with a mean pairwise Spearman correlation of 0.986. On average, smoker ranked as the most important predictor.</li>
 </ul>
 </section>
 <section id="remaining-limitation" class="level2">
 <h2 class="anchored" data-anchor-id="remaining-limitation">Remaining limitation</h2>
 <ul>
-<li></li>
+<li>One limitation is that a random forest is less interpretable than linear regression. Even though the importance rankings suggest that smoker status was the most useful predictor, they don’t show how much charges change with smoking status.</li>
 </ul>
 </section>
 <section id="other-ai-use-if-any" class="level2">
@@ -2728,7 +2728,9 @@ font-size: 0.88rem;
 <ul>
 <li>Used to figure out how to code up a random forest</li>
 <li>Used to figure out what checks to do on the random forest model</li>
-<li></li>
+<li>Used to understand how to code cross-validated RMSE and the variable-importance rankings</li>
+<li>Used to review and refine introduction section</li>
+<li>Used to summarize findings</li>
 </ul>
 
 
