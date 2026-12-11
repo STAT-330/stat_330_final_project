@@ -32,7 +32,17 @@ summary(base_mod)
 
 The additive model suggests that `age`, `bmi`, `children`, `smokeryes`, `regionsoutheast`, and `regionsouthwest` are all significant predictors of `charges`. We see that `smokeryes` has the highest coefficient estimate, which is logical as smoking is known to increase risk of disease. We interpret the coefficient in the following manner:
 
-Holding `age`, `sex`, `bmi`, `children`, and `region` (all variants) constant, we estimate that smoking is associated with an increase in total health insurance charges of $$23848.50$, on average. 
+Holding `age`, `sex`, `bmi`, `children`, and `region` (all variants) constant, we estimate that smoking is associated with an increase in total health insurance charges of $$23848.50$, on average. It's easy to visualize the significance of smoking status with the plot below:
+
+```{r}
+library(ggplot2)
+library(tidyverse)
+
+health_insurance %>%
+    ggplot(mapping = aes(x = charges, fill = smoker)) +
+    geom_histogram(position = "identity", alpha = 0.6) +
+    labs(x = "Charges (Dollars)", y = "Count", fill = "Smoker")
+```
 
 This additive model provides a strong baseline and identifies several influential predictors, though it is likely surpassed in predictive accuracy by more complex models. Because it excludes interaction terms, we will test more flexible models in later steps.
 
@@ -154,4 +164,4 @@ Details are in the [AI-use record](ai-use.qmd).
 - **Data:** [Insurance Data](https://www.kaggle.com/code/ruslankl/health-care-cost-prediction-w-linear-regression)
 - **Repository:** [STAT 330 Project](https://stat-330.github.io/stat_330_final_project/)
 - [AI-use record](ai-use.qmd)
-- **Other sources:** [tidyverse](https://tidyverse.org/packages/), [randomForest](https://www.rdocumentation.org/packages/randomForest/versions/4.7-1.2/topics/randomForest)
+- **Other sources:** [tidyverse](https://tidyverse.org/packages/), [randomForest](https://www.rdocumentation.org/packages/randomForest/versions/4.7-1.2/topics/randomForest), [ggplot2](https://ggplot2.tidyverse.org)
