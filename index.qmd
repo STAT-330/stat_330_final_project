@@ -154,4 +154,4 @@ Details are in the [AI-use record](ai-use.qmd).
 - **Data:** [Insurance Data](https://www.kaggle.com/code/ruslankl/health-care-cost-prediction-w-linear-regression)
 - **Repository:** [STAT 330 Project](https://stat-330.github.io/stat_330_final_project/)
 - [AI-use record](ai-use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+- **Other sources:** [tidyverse](https://tidyverse.org/packages/), [randomForest](https://www.rdocumentation.org/packages/randomForest/versions/4.7-1.2/topics/randomForest)
