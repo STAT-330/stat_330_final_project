@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Jason Wright, Joseph Jeffery, Sam Doney">
-<meta name="dcterms.date" content="2026-11-03">
+<meta name="dcterms.date" content="2026-12-10">
 <meta name="description" content="An analysis of customer characteristics associated with insurance charges using linear models and random forests.">
 
 <title>Identifying the Most Relevant Factors for Predicting a Customer’s Annual Health Insurance Charges – STAT 330 Portfolio</title>
@@ -2818,8 +2818,8 @@ font-size: 0.88rem;
   <ul class="collapse">
   <li><a href="#interaction-model" id="toc-interaction-model" class="nav-link" data-scroll-target="#interaction-model">Interaction Model:</a></li>
   <li><a href="#spline-model" id="toc-spline-model" class="nav-link" data-scroll-target="#spline-model">Spline Model:</a></li>
-  <li><a href="#another-questionfinding" id="toc-another-questionfinding" class="nav-link" data-scroll-target="#another-questionfinding">Another question/finding</a></li>
-  <li><a href="#another-questionfinding-1" id="toc-another-questionfinding-1" class="nav-link" data-scroll-target="#another-questionfinding-1">Another question/finding</a></li>
+  <li><a href="#what-are-the-effects-of-age-and-smoker-on-bmi-and-how-does-that-affect-charges" id="toc-what-are-the-effects-of-age-and-smoker-on-bmi-and-how-does-that-affect-charges" class="nav-link" data-scroll-target="#what-are-the-effects-of-age-and-smoker-on-bmi-and-how-does-that-affect-charges">What are the effects of age and smoker on bmi, and how does that affect charges?</a></li>
+  <li><a href="#are-there-flaws-in-the-linear-model-that-can-be-fixed-with-a-model-that-is-non-linear" id="toc-are-there-flaws-in-the-linear-model-that-can-be-fixed-with-a-model-that-is-non-linear" class="nav-link" data-scroll-target="#are-there-flaws-in-the-linear-model-that-can-be-fixed-with-a-model-that-is-non-linear">Are there flaws in the linear model that can be fixed with a model that is non-linear?</a></li>
   </ul></li>
   <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
   <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
@@ -2855,7 +2855,7 @@ font-size: 0.88rem;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 3, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -2877,19 +2877,6 @@ font-size: 0.88rem;
 </details>
 </div>
 <p><strong>Narrative word count:</strong> Replace with a number from 750 to 1,000.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.</p>
-</div>
-</div>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
 <p>Over 90% of the U.S. population is actively enrolled in health insurance. From a customer standpoint, historical data on customer characteristics and corresponding insurance charges can help determine a fair range of charges. Insurance companies, on the other hand, can use historical data as a reference for assessing customer risk and identifying trends.</p>
@@ -3014,10 +3001,10 @@ F-statistic: 500.8 on 8 and 1329 DF,  p-value: &lt; 2.2e-16</code></pre>
 </details>
 </div>
 </section>
-<section id="another-questionfinding" class="level3">
-<h3 class="anchored" data-anchor-id="another-questionfinding">Another question/finding</h3>
-<p>We chose to continue with just the variables of age, bmi, and whether the customer was a smoker, as those were the strongest indicators. We also chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi. The question here, then, was “What are the effects of age and smoker on bmi, and how does that affect charges?”</p>
-<p>This model demonstrates a strong interaction between bmi and whether someone is a smoker, while making the estimate for smokeryes a negative value. This makes our findings more difficult for a non-statistician to predict and as such may not be our best choice for a model.</p>
+<section id="what-are-the-effects-of-age-and-smoker-on-bmi-and-how-does-that-affect-charges" class="level3">
+<h3 class="anchored" data-anchor-id="what-are-the-effects-of-age-and-smoker-on-bmi-and-how-does-that-affect-charges">What are the effects of age and smoker on bmi, and how does that affect charges?</h3>
+<p>We chose to continue with just the variables of age, bmi, and whether the customer was a smoker, as those were the strongest indicators. We also chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi.</p>
+<p>This model demonstrates a strong interaction between bmi and whether someone is a smoker, while making the estimate for smokeryes a negative value. This makes our findings more difficult for a non-statistician to predict and as such may not be our best choice for a model. However, it is a more accurate model than the previous linear model was, with better predictive capacity.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3049,9 +3036,10 @@ F-statistic:  1363 on 5 and 1332 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </section>
-<section id="another-questionfinding-1" class="level3">
-<h3 class="anchored" data-anchor-id="another-questionfinding-1">Another question/finding</h3>
-<p>The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models. The question then here is “Are there flaws in the linear model that can be fixed with a model that is non-linear?”</p>
+<section id="are-there-flaws-in-the-linear-model-that-can-be-fixed-with-a-model-that-is-non-linear" class="level3">
+<h3 class="anchored" data-anchor-id="are-there-flaws-in-the-linear-model-that-can-be-fixed-with-a-model-that-is-non-linear">Are there flaws in the linear model that can be fixed with a model that is non-linear?</h3>
+<p>The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models.</p>
+<p>The spline model has similar residuals and a very similar RMSE to that of the original base_model. As such it doesn’t seem to provide much different information and we can conclude that the relationships between the different predictors and the charge seem to fit a linear model well enough that another model is not worth it. It also appears from this that a polynomial would not provide enough additional accuracy to be justified.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3307,7 +3295,7 @@ F-statistic: 505.8 on 8 and 1329 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="what-this-means" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
-<p><strong>Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.</strong></p>
+<p>After utilizing multiple linear regression, we found that age, BMI, number of children, and smoking status were statistically significant predictors of charges, as were the Southeast and Southwest regions compared with the Northeast reference region. The model did not find statistically significant evidence for sex or the other regional contrasts. These are conditional associations in this dataset, not evidence that the characteristics cause charges to change. The size of the smoking estimate suggests practical importance: holding the other model variables constant, smokers were estimated to have about $23,848.50 higher charges on average. For prediction, the AI-supported random forest outperformed the baseline model in repeated cross-validation: its mean RMSE was $4,711.86, compared with $6,082.03 for linear regression—a reduction of about $1,370, or 22.5%. The forest’s importance scores indicate predictive usefulness. A sensible next step is to collect more data as the findings are limited by the observational dataset’s 1,338 individuals and its omission of potentially important factors such as underlying health conditions and recent injuries.</p>
 </section>
 <section id="data-and-code" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-code">Data and code</h2>

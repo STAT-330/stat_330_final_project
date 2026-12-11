@@ -2,7 +2,7 @@
 title: "Identifying the Most Relevant Factors for Predicting a Customer's Annual Health Insurance Charges"
 subtitle: "Understanding which customer characteristics are associated with health insurance charges can help insurance companies and customers estimate expected charges and costs"
 author: "Jason Wright, Joseph Jeffery, Sam Doney"
-date: "Nov 3, 2026"
+date: "Dec 10, 2026"
 description: "An analysis of customer characteristics associated with insurance charges using linear models and random forests."
 ---
 
@@ -105,19 +105,21 @@ spline_model <- lm(
 )
 ```
 
-### Another question/finding
+### What are the effects of age and smoker on bmi, and how does that affect charges?
 
-We chose to continue with just the variables of age, bmi, and whether the customer was a smoker, as those were the strongest indicators. We also chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi. The question here, then, was "What are the effects of age and smoker on bmi, and how does that affect charges?"
+We chose to continue with just the variables of age, bmi, and whether the customer was a smoker, as those were the strongest indicators. We also chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi.
 
-This model demonstrates a strong interaction between bmi and whether someone is a smoker, while making the estimate for smokeryes a negative value. This makes our findings more difficult for a non-statistician to predict and as such may not be our best choice for a model. 
+This model demonstrates a strong interaction between bmi and whether someone is a smoker, while making the estimate for smokeryes a negative value. This makes our findings more difficult for a non-statistician to predict and as such may not be our best choice for a model. However, it is a more accurate model than the previous linear model was, with better predictive capacity.  
 
 ```{r}
 summary(interaction_model)
 ```
 
-### Another question/finding
+### Are there flaws in the linear model that can be fixed with a model that is non-linear?
 
-The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models. The question then here is "Are there flaws in the linear model that can be fixed with a model that is non-linear?"
+The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models.
+
+The spline model has similar residuals and a very similar RMSE to that of the original base_model. As such it doesn't seem to provide much different information and we can conclude that the relationships between the different predictors and the charge seem to fit a linear model well enough that another model is not worth it. It also appears from this that a polynomial would not provide enough additional accuracy to be justified.
 
 ```{r}
 summary(spline_model)
