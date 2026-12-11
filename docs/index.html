@@ -2818,8 +2818,8 @@ font-size: 0.88rem;
   <ul class="collapse">
   <li><a href="#interaction-model" id="toc-interaction-model" class="nav-link" data-scroll-target="#interaction-model">Interaction Model:</a></li>
   <li><a href="#spline-model" id="toc-spline-model" class="nav-link" data-scroll-target="#spline-model">Spline Model:</a></li>
-  <li><a href="#replace-with-a-question-or-finding" id="toc-replace-with-a-question-or-finding" class="nav-link" data-scroll-target="#replace-with-a-question-or-finding">Replace with a question or finding</a></li>
-  <li><a href="#replace-with-another-question-or-finding" id="toc-replace-with-another-question-or-finding" class="nav-link" data-scroll-target="#replace-with-another-question-or-finding">Replace with another question or finding</a></li>
+  <li><a href="#another-questionfinding" id="toc-another-questionfinding" class="nav-link" data-scroll-target="#another-questionfinding">Another question/finding</a></li>
+  <li><a href="#another-questionfinding-1" id="toc-another-questionfinding-1" class="nav-link" data-scroll-target="#another-questionfinding-1">Another question/finding</a></li>
   </ul></li>
   <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
   <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
@@ -2876,7 +2876,7 @@ font-size: 0.88rem;
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>health_insurance <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;Health_insurance.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><strong>Narrative word count:</strong> Replace with a number from 750 to 1,000. Need Words</p>
+<p><strong>Narrative word count:</strong> Replace with a number from 750 to 1,000.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2965,7 +2965,6 @@ F-statistic: 500.8 on 8 and 1329 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="going-beyond-the-baseline" class="level2">
 <h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going beyond the baseline</h2>
-<p><strong>Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.</strong></p>
 <section id="interaction-model" class="level3">
 <h3 class="anchored" data-anchor-id="interaction-model">Interaction Model:</h3>
 <p><span class="math display">\[\begin{aligned}
@@ -3015,9 +3014,8 @@ F-statistic: 500.8 on 8 and 1329 DF,  p-value: &lt; 2.2e-16</code></pre>
 </details>
 </div>
 </section>
-<section id="replace-with-a-question-or-finding" class="level3">
-<h3 class="anchored" data-anchor-id="replace-with-a-question-or-finding">Replace with a question or finding</h3>
-<p><strong>Present one method and its most useful evidence.</strong></p>
+<section id="another-questionfinding" class="level3">
+<h3 class="anchored" data-anchor-id="another-questionfinding">Another question/finding</h3>
 <p>We chose to continue with just the variables of age, bmi, and whether the customer was a smoker, as those were the strongest indicators. We also chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi. The question here, then, was “What are the effects of age and smoker on bmi, and how does that affect charges?”</p>
 <p>This model demonstrates a strong interaction between bmi and whether someone is a smoker, while making the estimate for smokeryes a negative value. This makes our findings more difficult for a non-statistician to predict and as such may not be our best choice for a model.</p>
 <div class="cell">
@@ -3051,9 +3049,8 @@ F-statistic:  1363 on 5 and 1332 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </section>
-<section id="replace-with-another-question-or-finding" class="level3">
-<h3 class="anchored" data-anchor-id="replace-with-another-question-or-finding">Replace with another question or finding</h3>
-<p><strong>Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.</strong></p>
+<section id="another-questionfinding-1" class="level3">
+<h3 class="anchored" data-anchor-id="another-questionfinding-1">Another question/finding</h3>
 <p>The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models. The question then here is “Are there flaws in the linear model that can be fixed with a model that is non-linear?”</p>
 <div class="cell">
 <details class="code-fold">
@@ -3145,7 +3142,6 @@ F-statistic: 505.8 on 8 and 1329 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="a-new-direction-with-ai" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
-<p><strong>Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.</strong></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3301,7 +3297,13 @@ F-statistic: 505.8 on 8 and 1329 DF,  p-value: &lt; 2.2e-16</code></pre>
 <pre><code>[1] 0.9799883</code></pre>
 </div>
 </div>
-<p>Details are in the <a href="./ai-use.html">AI-use record</a>.</p>
+<ul>
+<li><p>The course-based multiple linear regression model provided an interpretable baseline for predicting insurance charges from age, sex, BMI, number of children, smoking status, and region. It assumes additive effects and linear relationships for numeric predictors. That leaves an open question: would a more flexible model that can capture nonlinear patterns and interactions predict charges more accurately?</p></li>
+<li><p>With AI support, we implemented a random forest regression model and compared it with the course-based model using repeated 5-fold cross-validation. The random forest had a mean RMSE of $4,711.86 (SD $381.05), compared with $6,082.03 (SD $366.19) for linear regression. Its mean RMSE was about $1,370, or 22.5%, lower, indicating more accurate predictions across these cross-validation folds.</p></li>
+<li><p>The random forest’s variable-importance rankings were also consistent across resamples: the mean pairwise Spearman correlation was 0.986.</p></li>
+<li><p>One limitation is that the random forest is less interpretable than linear regression: its importance rankings do not show the direction or size of a predictor’s relationship with charges. The linear model therefore remains useful as an interpretable comparison, even though the random forest performed better in cross-validation.</p></li>
+<li><p>Details are in the <a href="./ai-use.html">AI-use record</a>.</p></li>
+</ul>
 </section>
 <section id="what-this-means" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
