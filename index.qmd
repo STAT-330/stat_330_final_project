@@ -15,9 +15,6 @@ health_insurance <- read.csv("Health_insurance.csv")
 
 **Narrative word count:** Replace with a number from 750 to 1,000.
 
-::: {.callout-tip}
-This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-:::
 ## The question
 
 Over 90% of the U.S. population is actively enrolled in health insurance. From a customer standpoint, historical data on customer characteristics and corresponding insurance charges can help determine a fair range of charges. Insurance companies, on the other hand, can use historical data as a reference for assessing customer risk and identifying trends.
@@ -250,7 +247,7 @@ mean_rank_correlation
 
 ## What this means
 
-**Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
+After utilizing multiple linear regression, we found that age, BMI, number of children, and smoking status were statistically significant predictors of charges, as were the Southeast and Southwest regions compared with the Northeast reference region. The model did not find statistically significant evidence for sex or the other regional contrasts. These are conditional associations in this dataset, not evidence that the characteristics cause charges to change. The size of the smoking estimate suggests practical importance: holding the other model variables constant, smokers were estimated to have about $23,848.50 higher charges on average. For prediction, the AI-supported random forest outperformed the baseline model in repeated cross-validation: its mean RMSE was $4,711.86, compared with $6,082.03 for linear regression—a reduction of about $1,370, or 22.5%. The forest’s importance scores indicate predictive usefulness. A sensible next step is to collect more data as the findings are limited by the observational dataset’s 1,338 individuals and its omission of potentially important factors such as underlying health conditions and recent injuries.
 
 ## Data and code
 
