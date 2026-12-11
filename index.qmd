@@ -159,6 +159,9 @@ ggplot(residual_data, aes(x = fitted, y = residual)) +
     y = "Residuals"
   ) +
   theme_minimal()
+residual_data %>%
+  group_by(model) %>%
+  summarise(RMSE = sqrt(mean(residual^2, na.rm = TRUE)), .groups = "drop")
 ```
 
 ## A new direction with AI
