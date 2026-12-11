@@ -24,7 +24,7 @@ $$
 This model is simple and straightforward, allowing us to assess whether each predictor is statistically significant before exploring more complex models. Northeast and non-smoker serve as the baseline characteristics. 
 
 ```{r}
-health_insurance <- read.csv("Data/health_insurance.csv")
+health_insurance <- read.csv("Health_insurance.csv")
 base_mod <- lm(charges ~ age + sex + bmi + children + smoker + region, data = health_insurance)
 
 summary(base_mod)
