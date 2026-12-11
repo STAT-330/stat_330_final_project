@@ -246,9 +246,9 @@ rank_correlations <- cor(t(importance_ranks), method = "spearman")
 mean_rank_correlation <- mean(rank_correlations[upper.tri(rank_correlations)])
 mean_rank_correlation
 ```
+- With AI support we implemented a random forest regression model and compared it with the course-based model using repeated 5-fold cross-validation. The random forest had a mean RMSE of $4,711.86 (SD $381.05), compared with $6,082.03 (SD $366.19) for linear regression. Its mean RMSE was about $1,370, or 22.5%, lower, indicating more accurate predictions across these cross-validation folds. 
 
-
-Details are in the [AI-use record](ai-use.qmd).
+- Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means
 
