@@ -6,12 +6,6 @@ date: "Nov 3, 2026"
 description: "An analysis of customer characteristics associated with insurance charges using linear models and random forests."
 ---
 
-**Narrative word count:** Replace with a number from 750 to 1,000. Need Words
-
-::: {.callout-tip}
-This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-:::
-
 ## The question
 
 Over 90% of the U.S. population is actively enrolled in health insurance. From a customer standpoint, historical data on customer characteristics and corresponding insurance charges can help determine a fair range of charges. Insurance companies, on the other hand, can use historical data as a reference for assessing customer risk and identifying trends.
@@ -38,7 +32,9 @@ summary(base_mod)
 
 The additive model suggests that `age`, `bmi`, `children`, `smokeryes`, `regionsoutheast`, and `regionsouthwest` are all significant predictors of `charges`. We see that `smokeryes` has the highest coefficient estimate, which is logical as smoking is known to increase risk of disease. We interpret the coefficient in the following manner:
 
-Holding `age`, `sex`, `bmi`, `children`, and `region` (all variants) constant, we estimate that smoking is associated with an increase in health insurance charges of $$23848.50$, on average. 
+Holding `age`, `sex`, `bmi`, `children`, and `region` (all variants) constant, we estimate that smoking is associated with an increase in total health insurance charges of $$23848.50$, on average. 
+
+This additive model provides a strong baseline and identifies several influential predictors, though it is likely surpassed in predictive accuracy by more complex models. Because it excludes interaction terms, we will test more flexible models in later steps.
 
 ## Going beyond the baseline
 
