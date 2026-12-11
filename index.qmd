@@ -64,7 +64,18 @@ This additive model provides a strong baseline and identifies several influentia
 
 ### Interaction Model: 
 
-We chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi.
+
+$$\begin{aligned}
+\mathrm{charges}_i =\;&
+\beta_0
++ \beta_1\,\mathrm{age}_i
++ \beta_2\,\mathrm{bmi}_i
++ \beta_3\,\mathrm{smoker}_i \\
+&+ \beta_4(\mathrm{age}_i \times \mathrm{bmi}_i)
++ \beta_5(\mathrm{smoker}_i \times \mathrm{bmi}_i)
++ \varepsilon_i
+\end{aligned}$$
+
 
 ```{r}
 # interactionmodelcode
@@ -73,12 +84,21 @@ interaction_model <- lm(
   charges ~ age * bmi + smoker * bmi,
   data = health_insurance
 )
-summary(interaction_model)
 ```
+
 
 ### Spline Model: 
 
-This model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models.
+$$
+\begin{aligned}
+\mathrm{charges}_i =\;&
+\beta_0
++ \sum_{j=1}^{4}\beta_j B_j(\mathrm{age}_i)
++ \sum_{k=1}^{3}\gamma_k C_k(\mathrm{bmi}_i) \\
+&+ \delta\,\mathrm{smoker}_i
++ \varepsilon_i
+\end{aligned}
+$$
 
 ```{r}
 # Spline model code
@@ -88,23 +108,30 @@ spline_model <- lm(
     smoker,
   data = health_insurance
 )
-summary(spline_model)
 ```
 
 ### Replace with a question or finding
 
 **Present one method and its most useful evidence.**
 
+We chose to continue with just the variables of age, bmi, and whether the customer was a smoker, as those were the strongest indicators. We also chose to check whether there was any interaction between age and bmi, as well as between smoker and bmi. The question here, then, was "What are the effects of age and smoker on bmi, and how does that affect charges?"
+
+This model demonstrates a strong interaction between bmi and whether someone is a smoker, while making the estimate for smokeryes a negative value. This makes our findings more difficult for a non-statistician to predict and as such may not be our best choice for a model. 
+
 ```{r}
-# Analysis code for this part.
+summary(interaction_model)
 ```
 
 ### Replace with another question or finding
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
 
+The spline model attempts to check if there is a curve that would match better than a linear model. As there are multiple predictors this is difficult to visualize so this model attempts to summarize the differences. We can see from the summary if it had better predictive capabilities than the other models. The question then here is "Are there flaws in the linear model that can be fixed with a model that is non-linear?"
+
+
+
 ```{r}
-# Analysis code for this part.
+summary(spline_model)
 ```
 
 ## A new direction with AI
